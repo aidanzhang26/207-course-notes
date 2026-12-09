@@ -2,14 +2,7 @@ package gui;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import javax.swing.BoxLayout;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 
 /** A small Swing example: labelled text fields and a Submit button that shows a greeting dialog. */
 public class ButtonClickExample {
@@ -35,7 +28,8 @@ public class ButtonClickExample {
           JPanel buttonPanel = new JPanel();
           JButton submit = new JButton("Submit");
           buttonPanel.add(submit);
-          buttonPanel.add(new JButton("Cancel"));
+          JButton cancel = new JButton("cancel");
+          buttonPanel.add(cancel);
 
           submit.addActionListener(
               new ActionListener() {
@@ -46,6 +40,16 @@ public class ButtonClickExample {
                   JOptionPane.showMessageDialog(null, "Hello " + firstName + " " + lastName);
                 }
               });
+
+          cancel.addActionListener(
+                  new ActionListener() {
+                      @Override
+                      public void actionPerformed(ActionEvent e) {
+                          firstNameField.setText("");
+                          lastNameField.setText("");
+                      }
+                  }
+          );
 
           JPanel mainPanel = new JPanel();
           mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
